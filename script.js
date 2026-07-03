@@ -31,6 +31,134 @@ document.addEventListener('keydown', function (e) {
 });
 
 /////////////////////////////////////////////////
+// Implementing Smooth Scrolling / Button scrolling
+
+const btnScrollTo = document.querySelector('.btn--scroll-to');
+const section1 = document.querySelector('#section--1');
+
+btnScrollTo.addEventListener('click', function () {
+  section1.scrollIntoView({ behavior: 'smooth' });
+});
+
+// btnScrollTo.addEventListener('click', function (e) {
+//   e.preventDefault();
+
+//   const s1coords = section1.getBoundingClientRect();
+//   console.log(s1coords);
+
+//   // console.log(e.target.getBoundingClientRect());
+
+//   console.log('Current scroll (X/Y)', window.scrollX, scrollY);
+
+//   console.log(
+//     'height/width viewport',
+//     document.documentElement.clientHeight,
+//     document.documentElement.clientWidth,
+//   );
+
+//   // Scrolling
+//   // window.scroll(s1coords.left + window.scrollX, s1coords.top + window.scrollY);
+//   window.scroll({
+//     left: s1coords.left + window.scrollX,
+//     top: s1coords.top + window.scrollY,
+//     behavior: 'smooth',
+//   });
+
+//   section1.scrollIntoView({ behavior: 'smooth' });
+// });
+
+/////////////////////////////////////////////////
+// Page Navigation
+// document.querySelectorAll('.nav__link').forEach(function (el) {
+//   el.addEventListener('click', function (e) {
+//     e.preventDefault();
+//     const id = this.getAttribute('href');
+
+//     document.querySelector(id).scrollIntoView({ behavior: 'smooth' });
+//   });
+// });
+
+document.querySelector('.nav__links').addEventListener('click', function (e) {
+  e.preventDefault();
+
+  if (e.target.classList.contains('nav__link')) {
+    const id = e.target.getAttribute('href');
+
+    document.querySelector(id).scrollIntoView({ behavior: 'smooth' });
+  }
+});
+
+///////////////////////////////////////////////
+// Building a Tabbed Component
+// const tabs = document.querySelectorAll('.operations__tab');
+// const tabsContainer = document.querySelector('.operations__tab-container');
+// const tabsContent = document.querySelectorAll('.operations__content');
+
+// tabsContainer.addEventListener('click', function (e) {
+//   const clicked = e.target.closest('.operations__tab');
+
+//   // Guard clause
+//   if (!clicked) return;
+
+//   // Remove active classes
+//   tabs.forEach(tab => tab.classList.remove('operations__tab--active'));
+//   tabsContent.forEach(content =>
+//     content.classList.remove('operations__content--active'),
+//   );
+
+//   // Active tab
+//   clicked.classList.add('operations__tab--active');
+
+//   // Active content area
+//   document
+//     .querySelector(`.operations__content--${clicked.dataset.tab}`)
+//     .classList.add('operations__content--active');
+// });
+
+const tabs = document.querySelectorAll('.operations__tab');
+const tabContainer = document.querySelector('.operations__tab-container');
+const tabContent = document.querySelectorAll('.operations__content');
+
+tabContainer.addEventListener('click', function (e) {
+  const clicked = e.target.closest('.operations__tab');
+  console.log(clicked.dataset);
+  // Guard clause
+  if (!clicked) return;
+
+  tabs.forEach(tab => tab.classList.remove('operations__tab--active'));
+  tabContent.forEach(tab =>
+    tab.classList.remove('operations__content--active'),
+  );
+  clicked.classList.toggle('operations__tab--active');
+
+  document
+    .querySelector(`.operations__content--${clicked.dataset.tab}`)
+    .classList.add('operations__content--active');
+});
+
+// Menu fade animation
+const nav = document.querySelector('.nav');
+
+const handleHover = function (e) {
+  console.log(e);
+  console.log(this);
+  if (e.target.classList.contains('nav__link')) {
+    const link = e.target;
+    const siblings = link.closest('.nav').querySelectorAll('.nav__link');
+    const logo = link.closest('.nav').querySelector('img');
+
+    siblings.forEach(el => {
+      if (el !== link) el.style.opacity = this;
+    });
+    logo.style.opacity = this;
+  }
+};
+// Passing "argument" into handler
+nav.addEventListener('mouseover', handleHover.bind(0.5));
+
+nav.addEventListener('mouseout', handleHover.bind(1));
+
+/////////////////////////////////////////////////
 // Selecting, Creating, and Deleting Elements
 
 // // Selecting elements
@@ -119,30 +247,81 @@ document.addEventListener('keydown', function (e) {
 // // Don't use
 // logo.className = 'jonas';
 
-const btnScrollTo = document.querySelector('.btn--scroll-to');
-const section1 = document.querySelector('#section--1');
+// Types of Events and Event Handlers
+// const h1 = document.querySelector('h1');
 
-btnScrollTo.addEventListener('click', function (e) {
-  e.preventDefault();
+// const eventH1 = function (e) {
+//   alert('addEventListener: Great! You are reading the heading :D');
 
-  const s1coords = section1.getBoundingClientRect();
-  console.log(s1coords);
+//   // h1.removeEventListener('mouseenter', eventH1);
+// };
 
-  // console.log(e.target.getBoundingClientRect());
+// h1.addEventListener('mouseenter', eventH1);
 
-  console.log('Current scroll (X/Y)', window.scrollX, scrollY);
+// setTimeout(() => h1.removeEventListener('mouseenter', eventH1), 3000);
 
-  console.log(
-    'height/width viewport',
-    document.documentElement.clientHeight,
-    document.documentElement.clientWidth,
-  );
+// h1.onmouseenter = function (e) {
+//   alert('addEventListener: Great! You are reading the heading :D');
+// };
 
-  // Scrolling
-  // window.scroll(s1coords.left + window.scrollX, s1coords.top + window.scrollY);
-  window.scroll({
-    left: s1coords.left + window.scrollX,
-    top: s1coords.top + window.scrollY,
-    behavior: 'smooth',
-  });
-});
+/////////////////////////////////////
+// Event Propagation in Practice
+// const randomInt = (min, max) =>
+//   Math.floor(Math.random() * (max - min + 1) + min);
+
+// const randomColor = () =>
+//   `rgb(${randomInt(0, 255)}, ${randomInt(0, 255)}, ${randomInt(0, 255)})`;
+// console.log(randomColor(0, 255));
+
+// document.querySelector('.nav__link').addEventListener('click', function (e) {
+//   this.style.backgroundColor = randomColor();
+//   console.log('LINK:', e.target, e.currentTarget);
+//   console.log(e.currentTarget === this);
+
+//   // Stop propagation
+//   e.stopPropagation();
+// });
+
+// document.querySelector('.nav__links').addEventListener('click', function (e) {
+//   this.style.backgroundColor = randomColor();
+//   console.log('CONTAINER:', e.target, e.currentTarget);
+//   console.log(e.currentTarget === this);
+// });
+
+// document.querySelector('.nav').addEventListener(
+//   'click',
+//   function (e) {
+//     this.style.backgroundColor = randomColor();
+//     console.log('NAV:', e.target, e.currentTarget);
+//     console.log(e.currentTarget === this);
+//   },
+//   true,
+// );
+
+////////////////////////////
+// DOM Traversing
+// const h1 = document.querySelector('h1');
+
+// // Going downwards: child
+// console.log(h1.querySelectorAll('.highlight'));
+
+// console.log(h1.childNodes);
+// console.log(h1.children);
+
+// h1.firstElementChild.style.color = 'white';
+// h1.lastElementChild.style.color = 'orange';
+
+// // Going upwards: parents
+// console.log(h1.parentNode);
+// console.log(h1.parentElement);
+
+// // Going sideways: siblings
+// console.log(h1.previousElementSibling);
+// console.log(h1.nextElementSibling);
+
+// console.log(h1.parentElement.children);
+// [...h1.parentElement.children].forEach(function (el) {
+//   if (el !== h1) {
+//     el.style.transform = 'scale(0.5)';
+//   }
+// });
