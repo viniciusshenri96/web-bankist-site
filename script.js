@@ -90,47 +90,23 @@ document.querySelector('.nav__links').addEventListener('click', function (e) {
 
 ///////////////////////////////////////////////
 // Building a Tabbed Component
-// const tabs = document.querySelectorAll('.operations__tab');
-// const tabsContainer = document.querySelector('.operations__tab-container');
-// const tabsContent = document.querySelectorAll('.operations__content');
-
-// tabsContainer.addEventListener('click', function (e) {
-//   const clicked = e.target.closest('.operations__tab');
-
-//   // Guard clause
-//   if (!clicked) return;
-
-//   // Remove active classes
-//   tabs.forEach(tab => tab.classList.remove('operations__tab--active'));
-//   tabsContent.forEach(content =>
-//     content.classList.remove('operations__content--active'),
-//   );
-
-//   // Active tab
-//   clicked.classList.add('operations__tab--active');
-
-//   // Active content area
-//   document
-//     .querySelector(`.operations__content--${clicked.dataset.tab}`)
-//     .classList.add('operations__content--active');
-// });
 
 const tabs = document.querySelectorAll('.operations__tab');
-const tabContainer = document.querySelector('.operations__tab-container');
-const tabContent = document.querySelectorAll('.operations__content');
+const tabsContainer = document.querySelector('.operations__tab-container');
+const tabsContent = document.querySelectorAll('.operations__content');
 
-tabContainer.addEventListener('click', function (e) {
+tabsContainer.addEventListener('click', function (e) {
   const clicked = e.target.closest('.operations__tab');
-  console.log(clicked.dataset);
+
   // Guard clause
   if (!clicked) return;
 
   tabs.forEach(tab => tab.classList.remove('operations__tab--active'));
-  tabContent.forEach(tab =>
-    tab.classList.remove('operations__content--active'),
+  tabsContent.forEach(tabContent =>
+    tabContent.classList.remove('operations__content--active'),
   );
-  clicked.classList.toggle('operations__tab--active');
 
+  clicked.classList.add('operations__tab--active');
   document
     .querySelector(`.operations__content--${clicked.dataset.tab}`)
     .classList.add('operations__content--active');
@@ -140,12 +116,10 @@ tabContainer.addEventListener('click', function (e) {
 const nav = document.querySelector('.nav');
 
 const handleHover = function (e) {
-  console.log(e);
-  console.log(this);
   if (e.target.classList.contains('nav__link')) {
     const link = e.target;
     const siblings = link.closest('.nav').querySelectorAll('.nav__link');
-    const logo = link.closest('.nav').querySelector('img');
+    const logo = link.closest('.nav').querySelector('.nav__logo');
 
     siblings.forEach(el => {
       if (el !== link) el.style.opacity = this;
@@ -153,11 +127,74 @@ const handleHover = function (e) {
     logo.style.opacity = this;
   }
 };
-// Passing "argument" into handler
+
 nav.addEventListener('mouseover', handleHover.bind(0.5));
 
 nav.addEventListener('mouseout', handleHover.bind(1));
 
+//////////////////////////////////////////////////////
+// Implementing a Sticky Navigation: The Scroll Event
+// const section2 = document.getElementById('section--2');
+// const initialCoords = section1.getBoundingClientRect();
+// const initialCoords2 = section2.getBoundingClientRect();
+// console.log(initialCoords.top);
+// console.log(initialCoords2.top);
+// window.addEventListener('scroll', function () {
+//   if (window.scrollY > initialCoords.top) {
+//     nav.classList.add('sticky');
+//   } else {
+//     nav.classList.remove('sticky');
+//   }
+// });
+
+// Sticky navigation: Intersection Observer API
+// const obsCallback = function (entries, observer) {
+//   entries.forEach(entry => {
+//     console.log(entry);
+//   });
+// };
+// const obsOptions = {
+//   root: null,
+//   threshold: 0.2,
+// };
+
+// const observer = new IntersectionObserver(obsCallback, obsOptions);
+// observer.observe(section1);
+
+// const header = document.querySelector('.header');
+// const navHeight = nav.getBoundingClientRect().height;
+
+// const stickyNav = function (entries) {
+//   const [entry] = entries;
+//   if (!entry.isIntersecting) nav.classList.add('sticky');
+//   else nav.classList.remove('sticky');
+// };
+
+// const headerObserver = new IntersectionObserver(stickyNav, {
+//   root: null,
+//   threshold: 0,
+//   rootMargin: `-${navHeight}px`,
+// });
+
+// headerObserver.observe(header);
+
+const header = document.querySelector('.header');
+const navHeight = nav.getBoundingClientRect().height;
+
+const stickyNav = function (entries) {
+  const [entry] = entries;
+
+  if (!entry.isIntersecting) nav.classList.add('sticky');
+  else nav.classList.remove('sticky');
+};
+
+const headerObserver = new IntersectionObserver(stickyNav, {
+  root: null,
+  threshold: 0,
+  rootMargin: `-${navHeight}px`,
+});
+
+headerObserver.observe(header);
 /////////////////////////////////////////////////
 // Selecting, Creating, and Deleting Elements
 
