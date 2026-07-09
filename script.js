@@ -220,7 +220,6 @@ headerObserver.observe(header);
 const allSection = document.querySelectorAll('.section');
 
 const revealSection = function (entries, observer) {
-  console.log(entries);
   const [entry] = entries;
   entries.forEach(entry => {
     if (!entry.isIntersecting) return;
@@ -238,6 +237,34 @@ const sectionObserver = new IntersectionObserver(revealSection, {
 allSection.forEach(function (section) {
   sectionObserver.observe(section);
   section.classList.add('section--hidden');
+});
+
+// Lazy loading images
+const imgTargets = document.querySelectorAll('img[data-src]');
+console.log(imgTargets);
+
+const loadImg = function (entries, observer) {
+  const [entry] = entries;
+
+  if (!entry.isIntersecting) return;
+
+  // Replace src with data-srv
+  entry.target.src = entry.target.dataset.src;
+
+  entry.target.addEventListener('load', function () {
+    entry.target.classList.remove('lazy-img');
+  });
+
+  observer.unobserve(entry.target);
+};
+
+const imgObserver = new IntersectionObserver(loadImg, {
+  root: null,
+  threshold: 0,
+});
+
+imgTargets.forEach(function (img) {
+  imgObserver.observe(img);
 });
 
 /////////////////////////////////////////////////
