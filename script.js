@@ -44,20 +44,20 @@ btnScrollTo.addEventListener('click', function () {
 //   e.preventDefault();
 
 //   const s1coords = section1.getBoundingClientRect();
-//   console.log(s1coords);
+// console.log(s1coords);
 
-//   // console.log(e.target.getBoundingClientRect());
+// // console.log(e.target.getBoundingClientRect());
 
-//   console.log('Current scroll (X/Y)', window.scrollX, scrollY);
+// console.log('Current scroll (X/Y)', window.scrollX, scrollY);
 
-//   console.log(
-//     'height/width viewport',
-//     document.documentElement.clientHeight,
-//     document.documentElement.clientWidth,
-//   );
+// console.log(
+//   'height/width viewport',
+//   document.documentElement.clientHeight,
+//   document.documentElement.clientWidth,
+// );
 
-//   // Scrolling
-//   // window.scroll(s1coords.left + window.scrollX, s1coords.top + window.scrollY);
+// Scrolling
+// window.scroll(s1coords.left + window.scrollX, s1coords.top + window.scrollY);
 //   window.scroll({
 //     left: s1coords.left + window.scrollX,
 //     top: s1coords.top + window.scrollY,
@@ -78,15 +78,17 @@ btnScrollTo.addEventListener('click', function () {
 //   });
 // });
 
-document.querySelector('.nav__links').addEventListener('click', function (e) {
-  e.preventDefault();
+// document.querySelector('.nav__links').addEventListener('click', function (e) {
+//   e.preventDefault();
 
-  if (e.target.classList.contains('nav__link')) {
-    const id = e.target.getAttribute('href');
+//   if (e.target.classList.contains('nav__link')) {
+//     const id = e.target.getAttribute('href');
 
-    document.querySelector(id).scrollIntoView({ behavior: 'smooth' });
-  }
-});
+//     document.querySelector(id).scrollIntoView({ behavior: 'smooth' });
+//   }
+// });
+
+document.querySelector;
 
 ///////////////////////////////////////////////
 // Building a Tabbed Component
@@ -267,6 +269,70 @@ imgTargets.forEach(function (img) {
   imgObserver.observe(img);
 });
 
+/////////////////////////////////////////////
+// Building a Slider Component
+// const slides = document.querySelectorAll('.slide');
+// const btnLeft = document.querySelector('.slider__btn--left');
+// const btnRight = document.querySelector('.slider__btn--right');
+
+// let curSlide = 0;
+// const maxSlide = slides.length;
+
+// const goToSlide = function (slide) {
+//   slides.forEach((s, i) => {
+//     s.style.transform = `translateX(${100 * (i - slide)}%)`;
+//   });
+// };
+// goToSlide(0);
+
+// // Next slide
+// const nextSlide = function () {
+//   if (curSlide === maxSlide - 1) {
+//     curSlide = 0;
+//   } else {
+//     curSlide++;
+//   }
+
+//   goToSlide(curSlide);
+// };
+
+// const prevSlide = function () {
+//   if (curSlide === 0) {
+//     curSlide = maxSlide - 1;
+//   } else {
+//     curSlide--;
+//   }
+//   goToSlide(curSlide);
+// };
+
+// btnRight.addEventListener('click', nextSlide);
+// btnLeft.addEventListener('click', prevSlide);
+const btnRight = document.querySelector('.slider__btn--right');
+const btnLeft = document.querySelector('.slider__btn--left');
+const slides = document.querySelectorAll('.slide');
+
+let curSlide = 0;
+const maxSlide = slides.length;
+
+slides.forEach((s, i) => (s.style.transform = `translateX(${100 * i}%)`));
+
+btnRight.addEventListener('click', function () {
+  if (curSlide === maxSlide - 1) curSlide = 0;
+  else curSlide++;
+
+  slides.forEach(
+    (s, i) => (s.style.transform = `translateX(${100 * (i - curSlide)}%)`),
+  );
+});
+
+btnLeft.addEventListener('click', function () {
+  if (curSlide === 0) curSlide = maxSlide - 1;
+  else curSlide--;
+
+  slides.forEach(
+    (s, i) => (s.style.transform = `translateX(${100 * (i - curSlide)}%)`),
+  );
+});
 /////////////////////////////////////////////////
 // Selecting, Creating, and Deleting Elements
 
