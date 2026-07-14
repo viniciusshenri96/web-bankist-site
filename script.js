@@ -33,12 +33,168 @@ document.addEventListener('keydown', function (e) {
 /////////////////////////////////////////////////
 // Implementing Smooth Scrolling / Button scrolling
 
+// const btnScrollTo = document.querySelector('.btn--scroll-to');
+// const section1 = document.querySelector('#section--1');
+
+// btnScrollTo.addEventListener('click', function () {
+//   section1.scrollIntoView({ behavior: 'smooth' });
+// });
+
 const btnScrollTo = document.querySelector('.btn--scroll-to');
 const section1 = document.querySelector('#section--1');
 
 btnScrollTo.addEventListener('click', function () {
   section1.scrollIntoView({ behavior: 'smooth' });
 });
+
+/////////////////////////////////////////////////
+// Page Navigation
+// document.querySelectorAll('.nav__link').forEach(function (el) {
+//   el.addEventListener('click', function (e) {
+//     e.preventDefault();
+//     const id = this.getAttribute('href');
+
+//     document.querySelector(id).scrollIntoView({ behavior: 'smooth' });
+//   });
+// });
+
+// Page Navigation
+const navLinksContainer = document.querySelector('.nav__links');
+navLinksContainer.addEventListener('click', function (e) {
+  e.preventDefault();
+  if (e.target !== this) {
+    const id = e.target.getAttribute('href');
+    if (id !== '#')
+      document.querySelector(id).scrollIntoView({ behavior: 'smooth' });
+  }
+});
+
+// Menu fade animation
+const nav = document.querySelector('.nav');
+
+// const handleHover = function (e) {
+//   if (e.target.classList.contains('nav__link')) {
+//     const link = e.target;
+//     const siblings = link.closest('.nav').querySelectorAll('.nav__link');
+//     const logo = link.closest('.nav').querySelector('.nav__logo');
+
+//     siblings.forEach(el => {
+//       if (el !== link) el.style.opacity = this;
+//     });
+//     logo.style.opacity = this;
+//   }
+// };
+
+// nav.addEventListener('mouseover', handleHover.bind(0.5));
+
+// nav.addEventListener('mouseout', handleHover.bind(1));
+
+const handleHover = function (e) {
+  if (e.target.classList.contains('nav__link')) {
+    const link = e.target;
+    const siblings = link.closest('nav').querySelectorAll('.nav__link');
+    const logo = link.closest('nav').querySelector('.nav__logo');
+
+    siblings.forEach(sib => {
+      if (sib !== link) {
+        sib.style.opacity = this;
+      }
+    });
+    logo.style.opacity = this;
+  }
+};
+
+nav.addEventListener('mouseover', handleHover.bind(0.5));
+
+nav.addEventListener('mouseout', handleHover.bind(1));
+
+///////////////////////////////////////////////
+// Building a Tabbed Component
+
+// const tabs = document.querySelectorAll('.operations__tab');
+// const tabsContainer = document.querySelector('.operations__tab-container');
+// const tabsContent = document.querySelectorAll('.operations__content');
+
+// tabsContainer.addEventListener('click', function (e) {
+//   const clicked = e.target.closest('.operations__tab');
+
+//   // Guard clause
+//   if (!clicked) return;
+
+//   tabs.forEach(tab => tab.classList.remove('operations__tab--active'));
+//   tabsContent.forEach(tabContent =>
+//     tabContent.classList.remove('operations__content--active'),
+//   );
+
+//   clicked.classList.add('operations__tab--active');
+//   document
+//     .querySelector(`.operations__content--${clicked.dataset.tab}`)
+//     .classList.add('operations__content--active');
+// });
+
+const tabs = document.querySelectorAll('.operations__tab');
+const tabContainer = document.querySelector('.operations__tab-container');
+const tabContents = document.querySelectorAll('.operations__content');
+
+tabContainer.addEventListener('click', function (e) {
+  const clicked = e.target.closest('.operations__tab');
+
+  // Guard clause
+  if (!clicked) return;
+
+  tabs.forEach(tab => tab.classList.remove('operations__tab--active'));
+  clicked.classList.add('operations__tab--active');
+
+  tabContents.forEach(content =>
+    content.classList.remove('operations__content--active'),
+  );
+  document
+    .querySelector(`.operations__content--${clicked.dataset.tab}`)
+    .classList.add('operations__content--active');
+});
+
+// Navegation sticky
+// const header = document.querySelector('.header');
+// const navHeight = nav.getBoundingClientRect().height;
+
+// const stickyNav = function (entries) {
+//   const [entry] = entries;
+
+//   if (!entry.isIntersecting) nav.classList.add('sticky');
+//   else nav.classList.remove('sticky');
+// };
+
+// const headerObserver = new IntersectionObserver(stickyNav, {
+//   root: null,
+//   threshold: 0,
+//   rootMargin: `-${navHeight}px`,
+// });
+
+// headerObserver.observe(header);
+
+// nav.addEventListener('mouseout', function (e) {
+//   if (e.target.classList.contains('nav__link')) {
+//     const link = e.target;
+//     const siblings = link.closest('nav').querySelectorAll('.nav__link');
+//     const logo = link.closest('nav').querySelector('.nav__logo');
+
+//     siblings.forEach(sib => {
+//       sib.style.opacity = 0.5;
+//     });
+//     logo.style.opacity = 0.5;
+//   }
+// });
+
+// navLinksAll.forEach(links => {
+//   links.addEventListener('click', function (e) {
+//     e.preventDefault();
+//     const id = this.getAttribute('href');
+
+//     if (id !== '#') {
+//       document.querySelector(id).scrollIntoView({ behavior: 'smooth' });
+//     }
+//   });
+// });
 
 // btnScrollTo.addEventListener('click', function (e) {
 //   e.preventDefault();
@@ -67,17 +223,6 @@ btnScrollTo.addEventListener('click', function () {
 //   section1.scrollIntoView({ behavior: 'smooth' });
 // });
 
-/////////////////////////////////////////////////
-// Page Navigation
-// document.querySelectorAll('.nav__link').forEach(function (el) {
-//   el.addEventListener('click', function (e) {
-//     e.preventDefault();
-//     const id = this.getAttribute('href');
-
-//     document.querySelector(id).scrollIntoView({ behavior: 'smooth' });
-//   });
-// });
-
 // document.querySelector('.nav__links').addEventListener('click', function (e) {
 //   e.preventDefault();
 
@@ -87,52 +232,6 @@ btnScrollTo.addEventListener('click', function () {
 //     document.querySelector(id).scrollIntoView({ behavior: 'smooth' });
 //   }
 // });
-
-document.querySelector;
-
-///////////////////////////////////////////////
-// Building a Tabbed Component
-
-const tabs = document.querySelectorAll('.operations__tab');
-const tabsContainer = document.querySelector('.operations__tab-container');
-const tabsContent = document.querySelectorAll('.operations__content');
-
-tabsContainer.addEventListener('click', function (e) {
-  const clicked = e.target.closest('.operations__tab');
-
-  // Guard clause
-  if (!clicked) return;
-
-  tabs.forEach(tab => tab.classList.remove('operations__tab--active'));
-  tabsContent.forEach(tabContent =>
-    tabContent.classList.remove('operations__content--active'),
-  );
-
-  clicked.classList.add('operations__tab--active');
-  document
-    .querySelector(`.operations__content--${clicked.dataset.tab}`)
-    .classList.add('operations__content--active');
-});
-
-// Menu fade animation
-const nav = document.querySelector('.nav');
-
-const handleHover = function (e) {
-  if (e.target.classList.contains('nav__link')) {
-    const link = e.target;
-    const siblings = link.closest('.nav').querySelectorAll('.nav__link');
-    const logo = link.closest('.nav').querySelector('.nav__logo');
-
-    siblings.forEach(el => {
-      if (el !== link) el.style.opacity = this;
-    });
-    logo.style.opacity = this;
-  }
-};
-
-nav.addEventListener('mouseover', handleHover.bind(0.5));
-
-nav.addEventListener('mouseout', handleHover.bind(1));
 
 //////////////////////////////////////////////////////
 // Implementing a Sticky Navigation: The Scroll Event
@@ -180,24 +279,6 @@ nav.addEventListener('mouseout', handleHover.bind(1));
 
 // headerObserver.observe(header);
 
-const header = document.querySelector('.header');
-const navHeight = nav.getBoundingClientRect().height;
-
-const stickyNav = function (entries) {
-  const [entry] = entries;
-
-  if (!entry.isIntersecting) nav.classList.add('sticky');
-  else nav.classList.remove('sticky');
-};
-
-const headerObserver = new IntersectionObserver(stickyNav, {
-  root: null,
-  threshold: 0,
-  rootMargin: `-${navHeight}px`,
-});
-
-headerObserver.observe(header);
-
 // Reveal sections
 // const allSections = document.querySelectorAll('.section');
 
@@ -219,27 +300,27 @@ headerObserver.observe(header);
 //   sectionObserver.observe(section);
 //   section.classList.add('section--hidden');
 // });
-const allSection = document.querySelectorAll('.section');
+// const allSection = document.querySelectorAll('.section');
 
-const revealSection = function (entries, observer) {
-  const [entry] = entries;
-  entries.forEach(entry => {
-    if (!entry.isIntersecting) return;
+// const revealSection = function (entries, observer) {
+//   const [entry] = entries;
+//   entries.forEach(entry => {
+//     if (!entry.isIntersecting) return;
 
-    entry.target.classList.remove('section--hidden');
-    observer.unobserve(entry.target);
-  });
-};
+//     entry.target.classList.remove('section--hidden');
+//     observer.unobserve(entry.target);
+//   });
+// };
 
-const sectionObserver = new IntersectionObserver(revealSection, {
-  root: null,
-  threshold: 0.15,
-});
+// const sectionObserver = new IntersectionObserver(revealSection, {
+//   root: null,
+//   threshold: 0.15,
+// });
 
-allSection.forEach(function (section) {
-  sectionObserver.observe(section);
-  section.classList.add('section--hidden');
-});
+// allSection.forEach(function (section) {
+//   sectionObserver.observe(section);
+//   section.classList.add('section--hidden');
+// });
 
 // Lazy loading images
 const imgTargets = document.querySelectorAll('img[data-src]');
@@ -271,68 +352,90 @@ imgTargets.forEach(function (img) {
 
 /////////////////////////////////////////////
 // Building a Slider Component
-// const slides = document.querySelectorAll('.slide');
-// const btnLeft = document.querySelector('.slider__btn--left');
-// const btnRight = document.querySelector('.slider__btn--right');
 
-// let curSlide = 0;
-// const maxSlide = slides.length;
+const slider = function () {
+  const slides = document.querySelectorAll('.slide');
+  const btnLeft = document.querySelector('.slider__btn--left');
+  const btnRight = document.querySelector('.slider__btn--right');
+  const dotContainer = document.querySelector('.dots');
+  let curSlide = 0;
+  const maxSlide = slides.length;
 
-// const goToSlide = function (slide) {
-//   slides.forEach((s, i) => {
-//     s.style.transform = `translateX(${100 * (i - slide)}%)`;
-//   });
-// };
-// goToSlide(0);
+  // Functions
+  const createDots = function () {
+    slides.forEach(function (_, i) {
+      dotContainer.insertAdjacentHTML(
+        'beforeend',
+        `<button class="dots__dot" data-slide="${i}"></button>`,
+      );
+    });
+  };
 
-// // Next slide
-// const nextSlide = function () {
-//   if (curSlide === maxSlide - 1) {
-//     curSlide = 0;
-//   } else {
-//     curSlide++;
-//   }
+  const activateDot = function (slide) {
+    document
+      .querySelectorAll('.dots__dot')
+      .forEach(dot => dot.classList.remove('dots__dot--active'));
 
-//   goToSlide(curSlide);
-// };
+    document
+      .querySelector(`.dots__dot[data-slide="${slide}"]`)
+      .classList.add('dots__dot--active');
+  };
 
-// const prevSlide = function () {
-//   if (curSlide === 0) {
-//     curSlide = maxSlide - 1;
-//   } else {
-//     curSlide--;
-//   }
-//   goToSlide(curSlide);
-// };
+  const goToSlide = function (slide) {
+    slides.forEach((s, i) => {
+      s.style.transform = `translateX(${100 * (i - slide)}%)`;
+    });
+  };
 
-// btnRight.addEventListener('click', nextSlide);
-// btnLeft.addEventListener('click', prevSlide);
-const btnRight = document.querySelector('.slider__btn--right');
-const btnLeft = document.querySelector('.slider__btn--left');
-const slides = document.querySelectorAll('.slide');
+  // Next slide
+  const nextSlide = function () {
+    if (curSlide === maxSlide - 1) {
+      curSlide = 0;
+    } else {
+      curSlide++;
+    }
 
-let curSlide = 0;
-const maxSlide = slides.length;
+    goToSlide(curSlide);
+    activateDot(curSlide);
+  };
 
-slides.forEach((s, i) => (s.style.transform = `translateX(${100 * i}%)`));
+  const prevSlide = function () {
+    if (curSlide === 0) {
+      curSlide = maxSlide - 1;
+    } else {
+      curSlide--;
+    }
+    goToSlide(curSlide);
+    activateDot(curSlide);
+  };
 
-btnRight.addEventListener('click', function () {
-  if (curSlide === maxSlide - 1) curSlide = 0;
-  else curSlide++;
+  const init = function () {
+    goToSlide(0);
+    createDots();
+    activateDot(0);
+  };
+  init();
 
-  slides.forEach(
-    (s, i) => (s.style.transform = `translateX(${100 * (i - curSlide)}%)`),
-  );
-});
+  // Event handlers
+  btnRight.addEventListener('click', nextSlide);
+  btnLeft.addEventListener('click', prevSlide);
 
-btnLeft.addEventListener('click', function () {
-  if (curSlide === 0) curSlide = maxSlide - 1;
-  else curSlide--;
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') prevSlide();
+    e.key === 'ArrowRight' && nextSlide();
+  });
 
-  slides.forEach(
-    (s, i) => (s.style.transform = `translateX(${100 * (i - curSlide)}%)`),
-  );
-});
+  dotContainer.addEventListener('click', function (e) {
+    if (e.target.classList.contains('dots__dot')) {
+      const curSlide = e.target.dataset.slide;
+      goToSlide(curSlide);
+      activateDot(curSlide);
+    }
+  });
+};
+
+slider();
+
 /////////////////////////////////////////////////
 // Selecting, Creating, and Deleting Elements
 
